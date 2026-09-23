@@ -36,6 +36,13 @@
         <span nz-icon nzType="search"></span>
       </button>
 
+      <!-- Favourites Icon -->
+      <a routerLink="/favorites" class="cart-icon-btn" aria-label="Favourites">
+        <nz-badge [nzCount]="favoritesCount()" [nzOverflowCount]="99">
+          <span nz-icon nzType="heart" [nzTheme]="favoritesCount() ? 'fill' : 'outline'" class="cart-icon"></span>
+        </nz-badge>
+      </a>
+
       <!-- Cart Icon -->
       <a routerLink="/cart" class="cart-icon-btn">
         <nz-badge [nzCount]="cartCount()" [nzOverflowCount]="99">

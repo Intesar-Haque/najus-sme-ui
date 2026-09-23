@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { CartService } from '../../../core/services/cart.service';
+import { FavoritesService } from '../../../core/services/favorites.service';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
@@ -26,10 +27,12 @@ import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 export class Navbar {
   private auth      = inject(AuthService);
   private cart      = inject(CartService);
+  private favorites = inject(FavoritesService);
   private router    = inject(Router);
 
   isAuthenticated = this.auth.isAuthenticated;
   cartCount       = this.cart.count;
+  favoritesCount  = this.favorites.count;
 
   scrolled = signal(false);
   mobileOpen = signal(false);

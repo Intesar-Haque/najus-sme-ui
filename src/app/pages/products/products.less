@@ -264,6 +264,13 @@
     margin: 0;
     line-height: 1.5;
     .clamp(2);
+
+    // Now real HTML (see products.html) — this card is a clamped 2-line
+    // summary, not the detail page's full description, so block tags a
+    // rich-text editor can produce (p/ul/ol) collapse inline here instead
+    // of getting the detail page's paragraph spacing.
+    p, ul, ol { display: inline; margin: 0; padding: 0; }
+    li { display: inline; &:not(:last-child)::after { content: ', '; } }
   }
 
   &__meta {
@@ -291,6 +298,25 @@
     align-items: flex-end;
     gap: @sp-2;
     min-width: 110px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: @sp-2;
+  }
+
+  &__favorite {
+    color: @text-muted;
+
+    &:hover { color: #e74c3c; }
+
+    // Bug: List view had no favourite option at all — see products.ts
+    // isFavorite()/toggleFavorite(). Stays red once active so the state
+    // is visible without hovering, matching app-product-card's heart.
+    &--active {
+      color: #e74c3c;
+    }
   }
 
   &__price {

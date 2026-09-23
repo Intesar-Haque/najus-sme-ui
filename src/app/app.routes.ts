@@ -28,6 +28,7 @@ import { Privacy }            from './pages/privacy/privacy';
 import { Terms }              from './pages/terms/terms';
 import { Join }               from './pages/join/join';
 import { Cart }               from './pages/cart/cart';
+import { Favorites }          from './pages/favorites/favorites';
 import { PaymentResult }      from './pages/payment-result/payment-result';
 import { NotFound }           from './pages/not-found/not-found';
 
@@ -68,6 +69,9 @@ export const routes: Routes = [
   { path: 'privacy',         component: Privacy        },
   { path: 'terms',           component: Terms          },
   { path: 'cart',            component: Cart           },
+  // QA sheet row 08 — "no designated Favourite List to view the marked
+  // favourite products". See favorites.ts's header comment.
+  { path: 'favorites',       component: Favorites      },
   // SSLCommerz redirects here after a payment attempt — see SQA-FIX.md
   // Fix #2 (bugs #26/#43). These routes didn't exist before this fix, so a
   // customer who actually paid landed on the homepage with no confirmation.

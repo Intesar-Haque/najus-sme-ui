@@ -1,8 +1,8 @@
-import { Component, inject, signal, computed, OnInit, effect } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, DestroyRef, effect } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, switchMap } from 'rxjs/operators';
 
 import { NzButtonModule }     from 'ng-zorro-antd/button';
@@ -24,6 +24,7 @@ import { NzMessageService }  from 'ng-zorro-antd/message';
 
 import { ApiService }  from '../../core/services/api.service';
 import { CartService }  from '../../core/services/cart.service';
+import { FavoritesService } from '../../core/services/favorites.service';
 import { ProductCard }  from '../../shared/components/product-card/product-card';
 import { Category, Product } from '../../core/models';
 
@@ -50,10 +51,12 @@ interface FilterChip {
   styleUrl:    './products.less',
 })
 export class Products implements OnInit {
-  private api     = inject(ApiService);
-  private cart    = inject(CartService);
-  private message = inject(NzMessageService);
-  private route   = inject(ActivatedRoute);
+  private api        = inject(ApiService);
+  private cart       = inject(CartService);
+  private message    = inject(NzMessageService);
+  private route      = inject(ActivatedRoute);
+  private favorites  = inject(FavoritesService);
+  private destroyRef = inject(DestroyRef);
 
   // ── Static ────────────────────────────────────────────────────────────
   readonly PAGE_SIZE = 12;
@@ -215,11 +218,19 @@ export class Products implements OnInit {
 
   // ── Lifecycle ─────────────────────────────────────────────────────────
   ngOnInit() {
-    const params = this.route.snapshot.queryParamMap;
-    const q        = params.get('q');
-    const category = params.get('category');
-    if (q)        this.searchQuery.set(q);
-    if (category) this.selectedCategories.set([category]);
+    // Bug: this used to read route.snapshot.queryParamMap once, here in
+    // ngOnInit — but Angular reuses this component when navigating from
+    // /products to /products with only query params changing (e.g. the
+    // navbar's search box, used while already on this page), so ngOnInit
+    // never re-ran and a new search silently did nothing. Subscribing to
+    // route.queryParamMap instead reacts to every change. Same fix as QA
+    // bug #22 on the detail page — see SQA-FIX.md Fix #4.
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const category = params.get('category');
+      this.searchQuery.set(params.get('q') ?? '');
+      this.selectedCategories.set(category ? [category] : []);
+      this.currentPage.set(1);
+    });
   }
 
   // ── Handlers ──────────────────────────────────────────────────────────
@@ -258,15 +269,22 @@ export class Products implements OnInit {
     this.currentPage.set(1);
   }
 
-  onCategoryToggle(categoryId: string) {
-    this.selectedCategories.update(cats =>
-      cats.includes(categoryId) ? cats.filter(c => c !== categoryId) : [...cats, categoryId]
-    );
-    this.currentPage.set(1);
-  }
-
   isCategorySelected(id: string): boolean {
     return this.selectedCategories().includes(id);
+  }
+
+  // Bug: List view had no way to favourite a product at all — the heart
+  // toggle only ever existed on app-product-card (grid view). List view
+  // renders its own markup instead of that component, so it needs its own
+  // wiring to the same shared FavoritesService.
+  isFavorite(productId: string): boolean {
+    return this.favorites.isFavorite(productId);
+  }
+
+  toggleFavorite(product: Product, event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.favorites.toggle(product.id);
   }
 
   onPriceSliderChange(range: number | number[]) {

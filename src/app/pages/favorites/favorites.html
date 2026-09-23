@@ -1,0 +1,44 @@
+<div class="favorites-page">
+  <div class="page-header">
+    <div class="container page-header__inner">
+      <div>
+        <h1 class="page-title">
+          <span nz-icon nzType="heart" nzTheme="fill" class="page-title__icon"></span>
+          My Favourites
+        </h1>
+        @if (!loading() && visibleProducts().length) {
+          <p class="page-subtitle">
+            {{ visibleProducts().length }} saved product{{ visibleProducts().length === 1 ? '' : 's' }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="container favorites-body">
+    @if (loading()) {
+      <div class="favorites-loading">
+        <nz-spin nzSize="large" />
+      </div>
+    } @else if (visibleProducts().length) {
+      <div class="favorites-grid">
+        @for (product of visibleProducts(); track product.id) {
+          <app-product-card [product]="product" (addToCart)="onAddToCart($event)" />
+        }
+      </div>
+    } @else {
+      <div class="favorites-empty">
+        <nz-empty
+          nzNotFoundImage="simple"
+          nzNotFoundContent="You haven't favourited any products yet.">
+        </nz-empty>
+        <a routerLink="/products">
+          <button nz-button nzType="primary">
+            <span nz-icon nzType="shopping"></span>
+            Browse Products
+          </button>
+        </a>
+      </div>
+    }
+  </div>
+</div>

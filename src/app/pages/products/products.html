@@ -184,7 +184,13 @@
                 <div class="list-item__body">
                   <span class="list-item__category">{{ product.category }}</span>
                   <a [routerLink]="['/products', product.id]" class="list-item__name">{{ product.name }}</a>
-                  <p class="list-item__desc">{{ product.description }}</p>
+                  <!-- Bug: description is real HTML from a rich-text editor,
+                       sanitized server-side on write (App\Support\HtmlSanitizer)
+                       — same trust basis as detail.html's product-desc. Plain
+                       {{ }} interpolation here showed the raw tags as text.
+                       A div (not p) since sanitized content can include block
+                       elements like <ul>, which a <p> can't legally contain. -->
+                  <div class="list-item__desc" [innerHTML]="product.description"></div>
                   <div class="list-item__meta">
                     <span class="list-item__vendor">{{ product.vendor.name }}</span>
                     @if (product.vendor.verified) {
@@ -205,11 +211,20 @@
                   } @else {
                     <nz-tag nzColor="green">In Stock</nz-tag>
                   }
-                  <button nz-button nzType="primary" nzSize="small"
-                          [disabled]="!product.inStock"
-                          (click)="onAddToCart(product)">
-                    <span nz-icon nzType="shopping-cart"></span> Add
-                  </button>
+                  <div class="list-item__actions">
+                    <button nz-button nzType="primary" nzSize="small"
+                            [disabled]="!product.inStock"
+                            (click)="onAddToCart(product)">
+                      <span nz-icon nzType="shopping-cart"></span> Add
+                    </button>
+                    <button class="list-item__favorite" nz-button nzSize="small"
+                            [class.list-item__favorite--active]="isFavorite(product.id)"
+                            [attr.aria-label]="isFavorite(product.id) ? 'Remove from favourites' : 'Add to favourites'"
+                            [attr.aria-pressed]="isFavorite(product.id)"
+                            (click)="toggleFavorite(product, $event)">
+                      <span nz-icon nzType="heart" [nzTheme]="isFavorite(product.id) ? 'fill' : 'outline'"></span>
+                    </button>
+                  </div>
                 </div>
               </article>
             }
@@ -290,7 +305,7 @@
         @for (l1 of categories(); track l1.id) {
           <div class="tree-group">
             <div class="tree-row" [class.tree-row--active]="activeL1() === l1.id">
-              <button class="tree-item tree-item--l1" (click)="onCategoryToggle(l1.id)">
+              <button class="tree-item tree-item--l1" (click)="onL1StripClick(l1.id)">
                 <span class="tree-emoji">{{ l1.icon || '📦' }}</span>
                 <span class="tree-name">{{ l1.name }}</span>
               </button>
@@ -307,7 +322,7 @@
                 @for (l2 of l1.children ?? []; track l2.id) {
                   <div class="tree-group tree-group--l2">
                     <div class="tree-row tree-row--l2" [class.tree-row--active]="activeL2() === l2.id">
-                      <button class="tree-item tree-item--l2" (click)="onCategoryToggle(l2.id)">
+                      <button class="tree-item tree-item--l2" (click)="onL2StripClick(l2.id)">
                         <span class="tree-name">{{ l2.name }}</span>
                       </button>
                       @if (l2.children?.length) {
@@ -323,7 +338,7 @@
                         @for (l3 of l2.children ?? []; track l3.id) {
                           <button class="tree-item tree-item--l3"
                                   [class.tree-item--active]="isCategorySelected(l3.id)"
-                                  (click)="onCategoryToggle(l3.id)">
+                                  (click)="onL3StripClick(l3.id)">
                             <span class="tree-name">{{ l3.name }}</span>
                           </button>
                         }
