@@ -263,16 +263,18 @@
     <div class="events-grid">
       @for (event of events(); track event.id) {
         <article class="event-card">
-          <div class="event-card__image">
+          <a class="event-card__image" [routerLink]="['/events', event.id]" [attr.aria-label]="event.title">
             @if (event.image) {
               <img [src]="event.image" [alt]="event.title" loading="lazy" />
             }
             <nz-tag [nzColor]="getEventTypeColor(event.type)" class="event-card__type-badge">
               {{ formatEventType(event.type) }}
             </nz-tag>
-          </div>
+          </a>
           <div class="event-card__body">
-            <h3 class="event-card__title">{{ event.title }}</h3>
+            <h3 class="event-card__title">
+              <a [routerLink]="['/events', event.id]">{{ event.title }}</a>
+            </h3>
             <p class="event-card__desc">{{ event.description }}</p>
             <div class="event-card__meta">
               <div class="meta-item">

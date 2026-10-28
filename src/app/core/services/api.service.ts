@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, startWith, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { Category, Member, Product, ProductReview, Vendor, BlogPost, SmeEvent, SiteStats } from '../models';
@@ -191,6 +191,41 @@ const FALLBACK_POPULAR_SEARCHES = [
 
 const EMPTY_EVENTS: EventsResponse = { data: [] };
 
+/**
+ * Events that are managed outside the NAJUS backend and registered through an
+ * external form. Merged into the event endpoints below; remove an entry once
+ * the backend serves it.
+ */
+const EXTERNAL_EVENTS: SmeEvent[] = [
+  {
+    id: 'youth-fair-2026',
+    title: 'Youth Fair 2026',
+    description: [
+      'Youth Fair 2026 is organised by the Department of Youth Development (DYD), Bangladesh, under the Youth Fair Organising Sub-committee 2026, to mark National Youth Day on 1 November.',
+      'The fair brings together young entrepreneurs and self-employed people from across Bangladesh to display and sell their products, promote self-employment among youth, and raise awareness of DYD’s activities.',
+    ].join('\n\n'),
+    image: 'assets/images/events/youth-fair-2026.jpg',
+    imageIsBanner: true,
+    imageFocus: 'left center',
+    date: '2026-11-01', endDate: '2026-11-07',
+    venue: 'Old Commerce Fair Ground (beside Bangladesh-China Friendship Conference Centre)',
+    location: 'Sher-e-Bangla Nagar, Dhaka',
+    type: 'trade-fair',
+    organizer: 'Department of Youth Development (DYD), Youth Fair Organising Sub-committee 2026',
+    isFree: true, price: null,
+    featured: true, registrationOpen: true,
+    maxTickets: null, ticketsSold: 0, ticketsRemaining: null,
+    timings: '9:00 AM to 10:00 PM',
+    highlights: [
+      'Stall allocation (food and non-food)',
+      'Display and sale of products by self-employed people and young entrepreneurs',
+      'Promotion of Department of Youth Development (DYD) activities',
+      'Motivation toward self-employment',
+    ],
+    registrationUrl: 'https://forms.gle/8iGxxQbubLwLvuc57',
+  },
+];
+
 const EMPTY_VENDORS: VendorsResponse = {
   data: [],
   meta: { total: 0, current_page: 1, last_page: 1, per_page: 20, all_categories: [], all_districts: [] },
@@ -358,20 +393,43 @@ export class ApiService {
     if (p.page)     params = params.set('page',     p.page);
     if (p.per_page) params = params.set('per_page', p.per_page);
 
+    const q = p.q?.trim().toLowerCase();
+    const external = EXTERNAL_EVENTS.filter(e =>
+      (!q || `${e.title} ${e.description} ${e.location} ${e.venue}`.toLowerCase().includes(q)) &&
+      (!p.types?.length || p.types.includes(e.type)) &&
+      (!p.free || e.isFree) &&
+      (!p.open || e.registrationOpen),
+    );
+    const desc = p.sort === 'date-desc';
+
+    const merge = (api: SmeEvent[]): EventsResponse => {
+      const data = [...external, ...api];
+      if (p.sort === 'date-asc' || desc) {
+        data.sort((a, b) => desc ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+      }
+      return { data };
+    };
+
+    // Emit the locally-held events straight away; the backend list follows
+    // when it responds so a slow API doesn't block the page.
     return this.http.get<EventsResponse>(`${this.base}/events`, { params }).pipe(
       catchError(() => of(EMPTY_EVENTS)),
+      map(r => ({ ...r, ...merge(r.data) })),
+      startWith(merge([])),
     );
   }
 
   getFeaturedEvents(limit = 3): Observable<SmeEvent[]> {
     const params = new HttpParams().set('per_page', limit);
     return this.http.get<EventsResponse>(`${this.base}/events`, { params }).pipe(
-      map(r => r.data.slice(0, limit)),
-      catchError(() => of([])),
+      map(r => [...EXTERNAL_EVENTS, ...r.data].slice(0, limit)),
+      catchError(() => of(EXTERNAL_EVENTS.slice(0, limit))),
     );
   }
 
   getEventById(id: string): Observable<SmeEvent | null> {
+    const external = EXTERNAL_EVENTS.find(e => e.id === id);
+    if (external) return of(external);
     return this.http.get<{ data: SmeEvent }>(`${this.base}/events/${id}`).pipe(
       map(r => r.data),
       catchError(() => of(null)),
@@ -379,6 +437,7 @@ export class ApiService {
   }
 
   getRelatedEvents(id: string): Observable<SmeEvent[]> {
+    if (EXTERNAL_EVENTS.some(e => e.id === id)) return of([]);
     return this.http.get<{ data: SmeEvent[] }>(`${this.base}/events/${id}/related`).pipe(
       map(r => r.data),
       catchError(() => of([])),

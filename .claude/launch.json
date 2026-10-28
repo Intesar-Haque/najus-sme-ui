@@ -6,6 +6,11 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start"],
       "port": 4500
+    },
+    {
+      "name": "najus-sme-ui-running",
+      "port": 4500,
+      "url": "http://localhost:4500"
     }
   ]
 }

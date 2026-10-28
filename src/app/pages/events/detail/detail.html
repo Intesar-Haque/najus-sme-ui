@@ -32,7 +32,7 @@
   </div>
 
   <!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
-  <div class="hero">
+  <div class="hero" [class.hero--banner]="ev.imageIsBanner && ev.image">
     <div class="hero__img-wrap">
       @if (ev.image) {
         <img [src]="ev.image" [alt]="ev.title" class="hero__img" />
@@ -135,6 +135,15 @@
               </span>
             </div>
           </li>
+          @if (ev.timings) {
+            <li>
+              <span nz-icon nzType="clock-circle" class="hi-icon"></span>
+              <div>
+                <strong>Timings</strong>
+                <span>{{ ev.timings }} daily</span>
+              </div>
+            </li>
+          }
           <li>
             <span nz-icon nzType="wallet" class="hi-icon"></span>
             <div>
@@ -163,6 +172,17 @@
             </li>
           }
         </ul>
+
+        @if (ev.highlights?.length) {
+          <div class="segments">
+            <h3 class="segments__title">Segments</h3>
+            <ul class="segments__list">
+              @for (item of ev.highlights; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
       </section>
 
       <!-- Related events -->
@@ -263,6 +283,11 @@
           <div class="reg-confirmed-pill">
             <span nz-icon nzType="check-circle" nzTheme="fill"></span> You are registered!
           </div>
+        } @else if (canRegister() && ev.registrationUrl) {
+          <a nz-button nzType="primary" nzBlock nzSize="large"
+             [href]="ev.registrationUrl" target="_blank" rel="noopener noreferrer">
+            <span nz-icon nzType="form"></span> Register Now
+          </a>
         } @else if (canRegister()) {
           <button nz-button nzType="primary" nzBlock nzSize="large" (click)="openModal()">
             <span nz-icon nzType="form"></span>
@@ -277,6 +302,10 @@
             <span nz-icon nzType="close-circle" nzTheme="fill"></span> Registration Closed
           </div>
         }
+
+        <button nz-button nzBlock class="share-btn" (click)="share()">
+          <span nz-icon nzType="share-alt"></span> Share this event
+        </button>
       </div>
 
     </aside>

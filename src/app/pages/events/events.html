@@ -98,7 +98,7 @@
             <!-- Image -->
             <div class="event-card__img-wrap">
               @if (event.image) {
-                <img [src]="event.image" [alt]="event.title" class="event-card__img" />
+                <img [src]="event.image" [alt]="event.title" class="event-card__img" [style.object-position]="event.imageFocus || null" />
               } @else {
                 <div class="event-card__img-placeholder">
                   <span nz-icon nzType="calendar" style="font-size:40px;color:#ccc"></span>
@@ -172,9 +172,15 @@
                     <nz-tag nzColor="success" class="reg-tag">
                       <span nz-icon nzType="check-circle"></span> Open
                     </nz-tag>
-                    <a [routerLink]="['/events', event.id]" nz-button nzType="primary" nzSize="small">
-                      Register Now
-                    </a>
+                    @if (event.registrationUrl) {
+                      <a [href]="event.registrationUrl" target="_blank" rel="noopener noreferrer" nz-button nzType="primary" nzSize="small">
+                        Register Now
+                      </a>
+                    } @else {
+                      <a [routerLink]="['/events', event.id]" nz-button nzType="primary" nzSize="small">
+                        Register Now
+                      </a>
+                    }
                   } @else if (event.ticketsRemaining === 0) {
                     <nz-tag nzColor="error" class="reg-tag">Sold Out</nz-tag>
                   } @else {

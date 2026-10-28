@@ -194,6 +194,25 @@ export class EventDetail implements OnInit {
     });
   }
 
+  /** Native share sheet where available (phones), otherwise copy the link. */
+  async share() {
+    const e = this.event();
+    if (!e) return;
+    const url = window.location.href;
+    const data = { title: e.title, text: `${e.title} — ${e.venue}, ${e.location}`, url };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      this.message.success('Event link copied');
+    } catch (err) {
+      // User dismissing the share sheet is not an error worth reporting.
+      if ((err as DOMException)?.name !== 'AbortError') this.message.error('Could not share this event');
+    }
+  }
+
   goBack() {
     this.router.navigate(['/events']);
   }

@@ -156,6 +156,16 @@ export interface SmeEvent {
    * is a guest (not logged in) or is logged in but hasn't registered.
    */
   alreadyRegistered?: boolean | null;
+  /** External sign-up form; when set, "Register" opens it instead of the in-app modal. */
+  registrationUrl?: string | null;
+  /** Image is a finished banner with its own text — show it uncropped, with the details below instead of over it. */
+  imageIsBanner?: boolean;
+  /** CSS object-position for cropped thumbnails (cards), e.g. 'left center'. */
+  imageFocus?: string;
+  /** Daily opening hours, e.g. "9:00 AM to 10:00 PM". */
+  timings?: string | null;
+  /** Bullet points for the "What to Expect" card. */
+  highlights?: string[];
 }
 
 // ─── Member (authenticated user) ─────────────────────────────────────────────

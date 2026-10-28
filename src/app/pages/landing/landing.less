@@ -410,6 +410,7 @@
   .card();
 
   &__image {
+    display: block;
     position: relative;
     height: 180px;
     overflow: hidden;
@@ -448,6 +449,8 @@
     margin: 0;
     line-height: 1.4;
     .clamp(2);
+
+    a { color: inherit; &:hover { color: @primary; } }
   }
 
   &__desc {

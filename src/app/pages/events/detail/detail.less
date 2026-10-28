@@ -34,6 +34,21 @@
 
   @media (max-width: @bp-md) { min-height: 280px; }
 
+  // Finished banner artwork: show it whole, with the details underneath
+  // rather than layered over the banner's own text.
+  &--banner {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+
+    .hero__img-wrap { position: static; }
+    .hero__img { height: auto; }
+    .hero__overlay { display: none; }
+    .hero__content { padding-top: @sp-6; padding-bottom: @sp-6; }
+    .hero__title { color: @text-primary; text-shadow: none; }
+    .hero__meta { color: @text-secondary; }
+  }
+
   &__img-wrap {
     position: absolute;
     inset: 0;
@@ -250,6 +265,32 @@
         color: @text-secondary;
       }
     }
+  }
+}
+
+.segments {
+  margin-top: @sp-5;
+  padding-top: @sp-4;
+  border-top: 1px solid @border-light;
+
+  &__title {
+    font-size: @text-sm;
+    font-weight: 700;
+    color: @text-primary;
+    margin: 0 0 @sp-3;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: @sp-5;
+    display: flex;
+    flex-direction: column;
+    gap: @sp-2;
+    font-size: @text-sm;
+    color: @text-secondary;
+    line-height: 1.6;
+
+    li::marker { color: @primary; }
   }
 }
 
@@ -601,3 +642,5 @@
     gap: @sp-1;
   }
 }
+
+.share-btn { margin-top: @sp-3; }
