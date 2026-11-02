@@ -197,33 +197,35 @@ const EMPTY_EVENTS: EventsResponse = { data: [] };
  * the backend serves it.
  */
 const EXTERNAL_EVENTS: SmeEvent[] = [
-  {
-    id: 'youth-fair-2026',
-    title: 'Youth Fair 2026',
-    description: [
-      'Youth Fair 2026 is organised by the Department of Youth Development (DYD), Bangladesh, under the Youth Fair Organising Sub-committee 2026, to mark National Youth Day on 1 November.',
-      'The fair brings together young entrepreneurs and self-employed people from across Bangladesh to display and sell their products, promote self-employment among youth, and raise awareness of DYD’s activities.',
-    ].join('\n\n'),
-    image: 'assets/images/events/youth-fair-2026.jpg',
-    imageIsBanner: true,
-    imageFocus: 'left center',
-    date: '2026-11-01', endDate: '2026-11-07',
-    venue: 'Old Commerce Fair Ground (beside Bangladesh-China Friendship Conference Centre)',
-    location: 'Sher-e-Bangla Nagar, Dhaka',
-    type: 'trade-fair',
-    organizer: 'Department of Youth Development (DYD), Youth Fair Organising Sub-committee 2026',
-    isFree: true, price: null,
-    featured: true, registrationOpen: true,
-    maxTickets: null, ticketsSold: 0, ticketsRemaining: null,
-    timings: '9:00 AM to 10:00 PM',
-    highlights: [
-      'Stall allocation (food and non-food)',
-      'Display and sale of products by self-employed people and young entrepreneurs',
-      'Promotion of Department of Youth Development (DYD) activities',
-      'Motivation toward self-employment',
-    ],
-    registrationUrl: 'https://forms.gle/8iGxxQbubLwLvuc57',
-  },
+  // Youth Fair 2026 — disabled for now (registration form link needs correcting).
+  // Uncomment to show it again; also re-enable it in scripts/generate-share-pages.mjs.
+  // {
+  //   id: 'youth-fair-2026',
+  //   title: 'Youth Fair 2026',
+  //   description: [
+  //     'Youth Fair 2026 is organised by the Department of Youth Development (DYD), Bangladesh, under the Youth Fair Organising Sub-committee 2026, to mark National Youth Day on 1 November.',
+  //     'The fair brings together young entrepreneurs and self-employed people from across Bangladesh to display and sell their products, promote self-employment among youth, and raise awareness of DYD’s activities.',
+  //   ].join('\n\n'),
+  //   image: 'assets/images/events/youth-fair-2026.jpg',
+  //   imageIsBanner: true,
+  //   imageFocus: 'left center',
+  //   date: '2026-11-01', endDate: '2026-11-07',
+  //   venue: 'Old Commerce Fair Ground (beside Bangladesh-China Friendship Conference Centre)',
+  //   location: 'Sher-e-Bangla Nagar, Dhaka',
+  //   type: 'trade-fair',
+  //   organizer: 'Department of Youth Development (DYD), Youth Fair Organising Sub-committee 2026',
+  //   isFree: true, price: null,
+  //   featured: true, registrationOpen: true,
+  //   maxTickets: null, ticketsSold: 0, ticketsRemaining: null,
+  //   timings: '9:00 AM to 10:00 PM',
+  //   highlights: [
+  //     'Stall allocation (food and non-food)',
+  //     'Display and sale of products by self-employed people and young entrepreneurs',
+  //     'Promotion of Department of Youth Development (DYD) activities',
+  //     'Motivation toward self-employment',
+  //   ],
+  //   registrationUrl: 'https://forms.gle/8iGxxQbubLwLvuc57',
+  // },
 ];
 
 const EMPTY_VENDORS: VendorsResponse = {

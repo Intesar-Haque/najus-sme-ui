@@ -11,13 +11,14 @@ const OUT  = 'dist/najus-sme/browser';
 
 // Keep in step with EXTERNAL_EVENTS in src/app/core/services/api.service.ts.
 const EVENTS = [
-  {
-    id: 'youth-fair-2026',
-    title: 'Youth Fair 2026 — 1 to 7 November, Dhaka',
-    description:
-      'National Youth Fair 2026 by the Department of Youth Development (DYD). 1–7 Nov, 9:00 AM–10:00 PM at Old Commerce Fair Ground, Sher-e-Bangla Nagar, Dhaka. Register now.',
-    image: '/assets/images/events/youth-fair-2026-share.jpg',
-  },
+  // Youth Fair 2026 — disabled; see EXTERNAL_EVENTS in api.service.ts.
+  // {
+  // id: 'youth-fair-2026',
+  // title: 'Youth Fair 2026 — 1 to 7 November, Dhaka',
+  // description:
+  // 'National Youth Fair 2026 by the Department of Youth Development (DYD). 1–7 Nov, 9:00 AM–10:00 PM at Old Commerce Fair Ground, Sher-e-Bangla Nagar, Dhaka. Register now.',
+  // image: '/assets/images/events/youth-fair-2026-share.jpg',
+  // },
 ];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
