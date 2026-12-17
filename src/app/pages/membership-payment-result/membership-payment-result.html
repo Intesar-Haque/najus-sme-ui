@@ -1,0 +1,45 @@
+@switch (outcome) {
+  @case ('success') {
+    <nz-result nzStatus="success"
+               nzTitle="Payment successful!"
+               nzSubTitle="Welcome to NAJUS MSME. Your membership code, certificate and membership card are sent to the email address you registered with. Please check your spam folder too.">
+      <div nz-result-extra>
+        <a nz-button nzType="primary" routerLink="/login">Member Login</a>
+        <a nz-button routerLink="/">Back to Home</a>
+        @if (tranId) { <p class="ref">Reference: {{ tranId }}</p> }
+      </div>
+    </nz-result>
+  }
+  @case ('processing') {
+    <nz-result nzStatus="info"
+               nzTitle="Payment received"
+               nzSubTitle="We're still setting up your membership. Please don't pay again. Your code, certificate and card will come by email once it's ready. If nothing has arrived within an hour, contact us with the reference below.">
+      <div nz-result-extra>
+        <a nz-button nzType="primary" routerLink="/contact">Contact Support</a>
+        <a nz-button routerLink="/">Back to Home</a>
+        @if (tranId) { <p class="ref">Reference: {{ tranId }}</p> }
+      </div>
+    </nz-result>
+  }
+  @case ('cancelled') {
+    <nz-result nzStatus="info"
+               nzTitle="Payment cancelled"
+               nzSubTitle="You cancelled the payment before it completed, so your membership was not activated.">
+      <div nz-result-extra>
+        <a nz-button nzType="primary" routerLink="/membership">Back to Membership</a>
+        <a nz-button routerLink="/">Back to Home</a>
+      </div>
+    </nz-result>
+  }
+  @default {
+    <nz-result nzStatus="error"
+               nzTitle="We couldn't confirm your payment"
+               nzSubTitle="Your membership has not been activated. If money was taken from your account, please contact us with the reference below before paying again. Otherwise you can try again.">
+      <div nz-result-extra>
+        <a nz-button nzType="primary" routerLink="/membership">Try again</a>
+        <a nz-button routerLink="/contact">Contact Support</a>
+        @if (tranId) { <p class="ref">Reference: {{ tranId }}</p> }
+      </div>
+    </nz-result>
+  }
+}

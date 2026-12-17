@@ -330,6 +330,22 @@ export class ApiService {
     );
   }
 
+  // ─── Membership purchase (public) ────────────────────────────────────────
+  // No catchError: the page must know whether payments are open and why a
+  // purchase failed to start.
+  getMembershipPlans(): Observable<{ paymentsEnabled: boolean; plans: { type: string; name: string; price: number }[] }> {
+    return this.http.get<{ paymentsEnabled: boolean; plans: { type: string; name: string; price: number }[] }>(
+      `${this.base}/memberships/plans`,
+    );
+  }
+
+  purchaseMembership(body: {
+    membership_type: string; full_name: string; email: string; phone: string;
+    address?: string; city?: string; country?: string; agree_terms: boolean;
+  }): Observable<{ paymentUrl: string }> {
+    return this.http.post<{ paymentUrl: string }>(`${this.base}/memberships`, body);
+  }
+
   // ─── Contact ─────────────────────────────────────────────────────────────
   // Fix for LAUNCH-GAPS.md #2 — contact.ts previously faked this entirely
   // client-side (a setTimeout + a success toast); this now hits the real

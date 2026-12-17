@@ -30,6 +30,8 @@ import { Join }               from './pages/join/join';
 import { Cart }               from './pages/cart/cart';
 import { Favorites }          from './pages/favorites/favorites';
 import { PaymentResult }      from './pages/payment-result/payment-result';
+import { Membership }         from './pages/membership/membership';
+import { MembershipPaymentResult } from './pages/membership-payment-result/membership-payment-result';
 import { NotFound }           from './pages/not-found/not-found';
 
 export const routes: Routes = [
@@ -79,6 +81,13 @@ export const routes: Routes = [
   { path: 'payment-fail',    component: PaymentResult, data: { outcome: 'fail' }    },
   { path: 'payment-cancel',  component: PaymentResult, data: { outcome: 'cancel' }  },
   { path: 'payment-error',   component: PaymentResult, data: { outcome: 'error' }   },
+  // Buying an MSME membership. The backend sends the buyer back to the three
+  // result paths after SSLCommerz.
+  { path: 'membership',                   component: Membership },
+  { path: 'membership-payment-success',   component: MembershipPaymentResult, data: { outcome: 'success'   } },
+  { path: 'membership-payment-processing', component: MembershipPaymentResult, data: { outcome: 'processing' } },
+  { path: 'membership-payment-failed',    component: MembershipPaymentResult, data: { outcome: 'failed'    } },
+  { path: 'membership-payment-cancelled', component: MembershipPaymentResult, data: { outcome: 'cancelled' } },
   // Fix for LAUNCH-GAPS.md's "would be nice" list — this used to
   // `redirectTo: ''`, silently bouncing any unknown URL to the homepage
   // with no explanation. See NotFound's own comment for why this is a
