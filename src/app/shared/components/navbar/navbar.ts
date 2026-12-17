@@ -43,6 +43,7 @@ export class Navbar {
     { label: 'nav.businesses', path: '/businesses',  icon: 'shop' },
     { label: 'nav.events',     path: '/events',      icon: 'calendar' },
     { label: 'nav.blog',       path: '/blog',        icon: 'read' },
+    { label: 'nav.membership', path: '/membership',  icon: 'idcard' },
   ];
 
   // Translation bootstrap (addLangs / setDefaultLang / initial use()) is

@@ -18,6 +18,7 @@ export class Footer {
     { label: 'footer.businesses', path: '/businesses' },
     { label: 'footer.events',     path: '/events' },
     { label: 'footer.blog',       path: '/blog' },
+    { label: 'footer.membership', path: '/membership' },
   ];
 
   readonly supportLinks = [

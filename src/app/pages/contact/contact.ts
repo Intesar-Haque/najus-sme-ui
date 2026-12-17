@@ -1,5 +1,6 @@
 import { Component, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { NzFormModule }    from 'ng-zorro-antd/form';
 import { NzInputModule }   from 'ng-zorro-antd/input';
 import { NzButtonModule }  from 'ng-zorro-antd/button';
@@ -12,7 +13,7 @@ import { ApiService } from '../../core/services/api.service';
 @Component({
   selector: 'app-contact',
   imports: [
-    ReactiveFormsModule,
+    ReactiveFormsModule, RouterLink,
     NzFormModule, NzInputModule, NzButtonModule, NzIconModule, NzSelectModule,
   ],
   templateUrl: './contact.html',

@@ -4,6 +4,7 @@
     "businesses": "Businesses",
     "events":     "Events",
     "blog":       "Blog",
+    "membership": "Membership",
     "login":      "Member Login"
   },
 
@@ -15,6 +16,7 @@
     "businesses": "Businesses",
     "events":     "Events",
     "blog":       "Blog",
+    "membership": "Membership",
     "about":      "About NAJUS",
     "contact":    "Contact Us",
     "faq":        "FAQ",

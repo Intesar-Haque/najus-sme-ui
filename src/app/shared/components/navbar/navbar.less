@@ -291,11 +291,12 @@
 }
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
-// Navbar collapses at @bp-lg (992px) — wider than the global @bp-md (768px)
-// so the 4 nav links + search box + login button don't overflow.
+// Navbar collapses at 1200px, well above the global @bp-md (768px): below
+// that the 5 nav links + search box + login button overflow.
+@nav-collapse: 1200px;
 .hide-mobile {
-  @media (max-width: @bp-lg) { display: none !important; }
+  @media (max-width: (@nav-collapse - 0.02)) { display: none !important; }
 }
 .hide-desktop {
-  @media (min-width: @bp-lg) { display: none !important; }
+  @media (min-width: @nav-collapse) { display: none !important; }
 }

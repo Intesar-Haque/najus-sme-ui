@@ -1,0 +1,260 @@
+<section class="membership-section">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Become a Member</h1>
+      <p class="page-subtitle">Choose your membership plan and join our community</p>
+      <div class="title-divider"></div>
+    </div>
+
+    @if (paymentsEnabled() === false) {
+      <div class="notice" role="status">
+        @if (loadFailed()) {
+          <strong>We couldn't reach the payment service.</strong>
+          Please refresh the page in a moment.
+        } @else {
+          <strong>Online payment opening soon</strong>
+          You can look through the plans now. Registration will open here as soon as online payment is ready.
+        }
+      </div>
+    }
+
+    <div class="steps-wrapper">
+      <nz-steps [nzCurrent]="step()" nzSize="small">
+        <nz-step nzTitle="Choose Plan"></nz-step>
+        <nz-step nzTitle="Your Details"></nz-step>
+      </nz-steps>
+    </div>
+
+    @if (step() === 0) {
+      <div class="block plans-block">
+        <h2 class="block-title">Choose your MSME plan</h2>
+
+        <div class="tier-grid">
+          @for (plan of plans(); track plan.type) {
+            <div class="tier"
+                 [class.tier--basic]="plan.type === 'msme_basic'"
+                 [class.tier--pro]="plan.type === 'msme_pro'"
+                 [class.tier--leader]="plan.type === 'msme_leader'"
+                 [class.is-selected]="selectedType() === plan.type"
+                 role="radio" tabindex="0"
+                 [attr.aria-checked]="selectedType() === plan.type"
+                 (click)="selectedType.set(plan.type)"
+                 (keydown.enter)="selectedType.set(plan.type)">
+
+              <div class="tier-head">
+                <p class="tier-label">{{ plan.badge }}</p>
+                <h3 class="tier-name">{{ plan.name }}</h3>
+                <p class="tier-tagline">{{ plan.tagline }}</p>
+                <p class="tier-price">
+                  <span class="amount">৳{{ plan.price | number }}</span>
+                  <span class="period">/ year</span>
+                </p>
+              </div>
+
+              <div class="tier-body">
+                @for (inc of plan.includes; track inc) {
+                  <div class="feature-group">
+                    <p class="group-title">All {{ getPlan(inc).tier }} features</p>
+                    <ul class="feature-list">
+                      @for (f of getPlan(inc).features; track f) {
+                        <li><ng-container *ngTemplateOutlet="featureText; context: { $implicit: f }"></ng-container></li>
+                      }
+                    </ul>
+                  </div>
+                }
+
+                <div class="feature-group">
+                  <p class="group-title">{{ plan.tier }} features</p>
+                  <ul class="feature-list">
+                    @for (f of plan.features; track f) {
+                      <li><ng-container *ngTemplateOutlet="featureText; context: { $implicit: f }"></ng-container></li>
+                    }
+                  </ul>
+                </div>
+              </div>
+
+              <div class="tier-foot">
+                <button type="button" class="tier-btn" [class.is-selected]="selectedType() === plan.type">
+                  @if (selectedType() === plan.type) {
+                    <span nz-icon nzType="check" nzTheme="outline"></span> Selected
+                  } @else {
+                    Choose {{ plan.tier }}
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="continue-bar" [class.is-ready]="selectedPlan()">
+        <p class="continue-summary">
+          @if (selectedPlan(); as plan) {
+            <span class="muted">Your plan</span>
+            <strong>{{ plan.name }}</strong>
+            <span class="sep">&middot;</span>
+            ৳{{ plan.price | number }} / year
+          } @else {
+            <span class="muted">Choose a plan above to continue</span>
+          }
+        </p>
+        <button nz-button nzType="primary" nzSize="large" class="continue-btn"
+                [disabled]="!selectedPlan()" (click)="continueToForm()">
+          Continue to registration
+          <span nz-icon nzType="arrow-right" nzTheme="outline"></span>
+        </button>
+      </div>
+    }
+
+    @if (step() === 1) {
+      @if (selectedPlan(); as plan) {
+        <div nz-row [nzGutter]="[32, 32]">
+          <div nz-col [nzSpan]="24" [nzLg]="16">
+            <div class="form-card">
+              <form nz-form nzLayout="vertical" [formGroup]="form" (ngSubmit)="submit()">
+                <div class="selected-plan-indicator">
+                  <span nz-icon [nzType]="plan.icon" nzTheme="outline"></span>
+                  <span>Registering as: <strong>{{ plan.name }}</strong></span>
+                  <span class="plan-cost">৳{{ plan.price | number }}</span>
+                  <button type="button" class="change-plan-btn" (click)="backToPlans()">Change</button>
+                </div>
+
+                <div class="form-section">
+                  <div class="section-header">
+                    <span nz-icon nzType="user" nzTheme="outline"></span>
+                    <h3>Personal Information</h3>
+                  </div>
+
+                  <nz-form-item>
+                    <nz-form-label nzRequired class="form-label">Full Name</nz-form-label>
+                    <nz-form-control nzErrorTip="Please enter your full name">
+                      <input nz-input formControlName="full_name" placeholder="Enter your full name" autocomplete="name" />
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <div nz-row [nzGutter]="16">
+                    <div nz-col [nzSpan]="24" [nzMd]="12">
+                      <nz-form-item>
+                        <nz-form-label nzRequired class="form-label">Email Address</nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter a valid email">
+                          <input nz-input type="email" formControlName="email" placeholder="your.email@example.com" autocomplete="email" />
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+                    <div nz-col [nzSpan]="24" [nzMd]="12">
+                      <nz-form-item>
+                        <nz-form-label nzRequired class="form-label">Phone Number</nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter your phone number">
+                          <input nz-input formControlName="phone" maxlength="20" placeholder="+880 1234 567890" autocomplete="tel" />
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+                  </div>
+
+                  <nz-form-item>
+                    <nz-form-label class="form-label">Address</nz-form-label>
+                    <nz-form-control>
+                      <input nz-input formControlName="address" placeholder="Street address" autocomplete="street-address" />
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <div nz-row [nzGutter]="16">
+                    <div nz-col [nzSpan]="24" [nzMd]="12">
+                      <nz-form-item>
+                        <nz-form-label class="form-label">City</nz-form-label>
+                        <nz-form-control>
+                          <input nz-input formControlName="city" placeholder="Your city" />
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+                    <div nz-col [nzSpan]="24" [nzMd]="12">
+                      <nz-form-item>
+                        <nz-form-label class="form-label">Country</nz-form-label>
+                        <nz-form-control>
+                          <input nz-input formControlName="country" placeholder="Your country" />
+                        </nz-form-control>
+                      </nz-form-item>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <nz-form-item class="terms-item">
+                    <nz-form-control nzErrorTip="You must agree before proceeding">
+                      <div class="terms-checkbox">
+                        <label nz-checkbox formControlName="agree_terms"></label>
+                        <span class="terms-text">
+                          I have read and agree to the
+                          <a routerLink="/terms" target="_blank">Terms & Conditions</a>
+                          and <a routerLink="/privacy" target="_blank">Privacy Policy</a>
+                        </span>
+                      </div>
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  @if (errorMessage()) {
+                    <nz-alert class="form-error" nzType="error" [nzMessage]="errorMessage()" nzShowIcon></nz-alert>
+                  }
+
+                  <div class="form-actions">
+                    <button nz-button nzSize="large" type="button" class="back-btn" (click)="backToPlans()">
+                      <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+                      Back
+                    </button>
+                    <button nz-button nzType="primary" nzSize="large" class="submit-button"
+                            [nzLoading]="submitting()"
+                            [disabled]="form.invalid || paymentsEnabled() !== true">
+                      @if (paymentsEnabled() === false) {
+                        Online payment opening soon
+                      } @else {
+                        <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+                        Submit Application
+                      }
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div nz-col [nzSpan]="24" [nzLg]="8">
+            <div class="benefits-card">
+              <div class="benefits-header">
+                <span nz-icon nzType="star" nzTheme="fill"></span>
+                <h3>Why Join Us?</h3>
+              </div>
+              <ul class="benefits-list">
+                @for (b of ['Be part of meaningful change', 'Access to exclusive events', 'Monthly newsletter updates', 'Volunteer opportunities', 'Network with like-minded people']; track b) {
+                  <li><span nz-icon nzType="check-circle" nzTheme="fill"></span><span>{{ b }}</span></li>
+                }
+              </ul>
+            </div>
+
+            <div class="support-card">
+              <div class="support-header">
+                <span nz-icon nzType="customer-service" nzTheme="outline"></span>
+                <h3>Need Help?</h3>
+              </div>
+              <p class="support-text">
+                If you have any questions about the membership process, please contact us.
+              </p>
+              <a nz-button nzBlock nzSize="large" class="support-button" routerLink="/contact">
+                <span nz-icon nzType="mail" nzTheme="outline"></span>
+                Contact Support
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<!-- Feature text; the najus-msme.com mention is a bold link -->
+<ng-template #featureText let-text>
+  @if (text.includes('najus-msme.com')) {
+    {{ text.split('najus-msme.com')[0] }}<a class="site-link" href="https://www.najus-msme.com/" target="_blank" rel="noopener" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">najus-msme.com</a>{{ text.split('najus-msme.com')[1] }}
+  } @else {
+    {{ text }}
+  }
+</ng-template>

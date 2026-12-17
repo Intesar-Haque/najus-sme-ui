@@ -1,0 +1,661 @@
+@import '../../../styles/variables';
+
+// Ported from najus.org's membership page, in this site's palette and type.
+@green: @primary-dark;
+@green-deep: #155724;
+@forest: #0d3316;
+@gold: #ffd08a;
+@gold-deep: @accent;
+@beige: @bg-page;
+@ink: @text-primary;
+@body: @text-secondary;
+@muted: @text-muted;
+@line: @border-light;
+@sans: @font-body;
+@display: @font-heading;
+
+.membership-section {
+  padding: 4rem 0 5.5rem;
+  background: @beige;
+  min-height: calc(100vh - 4rem);
+  font-family: @sans;
+  color: @ink;
+
+  .container {
+    max-width: 72.5rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  // ─── Page Header ───────────────────────────────────────────────
+  .page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .page-title {
+      font-family: @display;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: @green-deep;
+      margin: 0 0 0.5rem;
+      line-height: 1.05;
+    }
+
+    .page-subtitle {
+      font-size: 1.0625rem;
+      color: @body;
+      margin: 0 0 1.125rem;
+    }
+
+    // short gold rule under the subtitle
+    .title-divider {
+      width: 3.5rem;
+      height: 2px;
+      margin: 0 auto;
+      background: @gold-deep;
+    }
+  }
+
+  // ─── Step Indicator ────────────────────────────────────────────
+  .steps-wrapper {
+    max-width: 22.5rem;
+    margin: 0 auto 3.25rem;
+  }
+
+  // ─── Blocks ────────────────────────────────────────────────────
+  .block { margin-bottom: 3.5rem; }
+
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: @sans;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: @green;
+    margin: 0 0 1.375rem;
+
+    // hairline running to the right edge
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #d9ddd5;
+    }
+  }
+
+  .plan-options-anchor { scroll-margin-top: 5.625rem; }
+
+  // ─── Feature lists (shared) ────────────────────────────────────
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      position: relative;
+      padding: 0.3125rem 0 0.3125rem 1.375rem;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: @body;
+
+      // thin drawn check mark
+      &::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 0.6875rem;
+        width: 0.5625rem;
+        height: 0.3125rem;
+        border-left: 1.6px solid @green;
+        border-bottom: 1.6px solid @green;
+        transform: rotate(-45deg);
+      }
+
+      strong { color: @ink; font-weight: 600; }
+    }
+
+    &.two-col {
+      columns: 2;
+      column-gap: 2.5rem;
+      li { break-inside: avoid; }
+    }
+  }
+
+  .group-title {
+    margin: 0 0 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: @muted;
+  }
+
+  // ─── MSME tier cards ───────────────────────────────────────────
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.375rem;
+    align-items: stretch;
+  }
+
+  .tier {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 42, 28, 0.06), 0 0.5rem 1.5rem rgba(15, 42, 28, 0.06);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      transform: translateY(-0.1875rem);
+      box-shadow: 0 2px 0.25rem rgba(15, 42, 28, 0.06), 0 1.125rem 2.5rem rgba(15, 42, 28, 0.12);
+    }
+
+    &:focus-visible { outline: 2px solid @green; outline-offset: 0.1875rem; }
+
+    &.is-selected { box-shadow: 0 0 0 2px @green, 0 1.125rem 2.5rem rgba(15, 42, 28, 0.14); }
+  }
+
+  // Coloured head, like the price ribbons on the printed brochure
+  .tier-head {
+    position: relative;
+    padding: 1.625rem 1.75rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .tier-label {
+    min-height: 1rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .tier-name {
+    margin: 0;
+    font-family: @display;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: inherit; // global h3 colour would otherwise win on the dark heads
+  }
+
+  .tier-tagline {
+    margin: 2px 0 1.125rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .tier-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    margin: 0;
+
+    .amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .period { font-size: 0.9rem; opacity: 0.7; }
+  }
+
+  .tier--basic .tier-head {
+    background: #ece8dd;
+    color: @ink;
+    .tier-label { color: @green; }
+    .tier-price .amount { color: @green-deep; }
+  }
+
+  .tier--pro .tier-head {
+    background: @green;
+    color: #ffffff;
+    .tier-label { color: @gold; }
+  }
+
+  .tier--leader .tier-head {
+    background: linear-gradient(150deg, @green-deep 0%, @forest 100%);
+    color: #ffffff;
+    .tier-label { color: @gold; }
+    .tier-price .amount { color: @gold; }
+  }
+
+  .tier--leader .tier-head::after {
+    // thin gold line at the base of the premium head
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.1875rem;
+    background: linear-gradient(90deg, @gold-deep, @gold);
+  }
+
+  .tier-body {
+    flex: 1;
+    padding: 1.375rem 1.75rem 0.5rem;
+
+    .feature-group + .feature-group {
+      margin-top: 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid @line;
+    }
+  }
+
+  .tier-foot { padding: 1.125rem 1.75rem 1.625rem; }
+
+  .tier-btn {
+    width: 100%;
+    height: 2.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: @green;
+    background: #ffffff;
+    border: 1.5px solid @green;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover, &.is-selected { background: @green; color: #ffffff; }
+  }
+
+  .tier--leader .tier-btn {
+    color: @forest;
+    border-color: @forest;
+    &:hover, &.is-selected { background: @forest; color: @gold; }
+  }
+
+  .tier--leader.is-selected { box-shadow: 0 0 0 2px @gold-deep, 0 1.125rem 2.5rem rgba(15, 42, 28, 0.18); }
+
+  // ─── Continue bar ──────────────────────────────────────────────
+  .continue-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.125rem 1.125rem 1.125rem 1.75rem;
+    background: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(15, 42, 28, 0.06), 0 0.5rem 1.5rem rgba(15, 42, 28, 0.06);
+
+    // once a tier is picked, keep the bar in reach while the long tier cards scroll by
+    &.is-ready {
+      position: sticky;
+      bottom: 1rem;
+      z-index: 20;
+      box-shadow: 0 -2px 0.625rem rgba(15, 42, 28, 0.06), 0 0.75rem 2rem rgba(15, 42, 28, 0.16);
+    }
+
+    .continue-summary {
+      margin: 0;
+      font-size: 1rem;
+      color: @ink;
+
+      .muted { color: @muted; margin-right: 0.625rem; }
+      .sep { color: @muted; margin: 0 0.375rem; }
+      strong { font-weight: 700; color: @green-deep; }
+    }
+
+    .continue-btn {
+      height: 3.125rem;
+      padding: 0 1.875rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      background: @green;
+      border-color: @green;
+      box-shadow: none;
+
+      .anticon { margin-left: 0.5rem; }
+
+      &:hover:not([disabled]) { background: @green-deep; border-color: @green-deep; }
+
+      &[disabled] {
+        background: #eef1ef !important;
+        border-color: #eef1ef !important;
+        color: #a3ada7 !important;
+      }
+    }
+  }
+
+  // ─── Selected plan indicator (step 1 top banner) ──────────────
+  .selected-plan-indicator {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+    gap: 0.625rem;
+    background: #f0faf4;
+    border: 1px solid #b7eb8f;
+    border-radius: 0.625rem;
+    padding: 0.75rem 1.125rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.9375rem;
+    color: #333;
+
+    .anticon {
+      font-size: 1.125rem;
+      color: @green;
+    }
+
+    strong { color: @green; white-space: nowrap; }
+
+    .plan-cost {
+      font-weight: 700;
+      color: @green;
+      font-size: 1rem;
+    }
+
+    .change-plan-btn {
+      margin-left: auto;
+      color: @green;
+      font-size: 0.8125rem;
+      padding: 0;
+      height: auto;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: 600;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  // ─── Form Card ─────────────────────────────────────────────────
+  .form-card {
+    background: #ffffff;
+    border-radius: 1.25rem;
+    box-shadow: 0 0.625rem 2.5rem rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+
+    .form-section {
+      margin-bottom: 2.25rem;
+
+      &:last-child { margin-bottom: 0; }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.375rem;
+        padding-bottom: 0.875rem;
+        border-bottom: 2px solid #f0f0f0;
+
+        .anticon {
+          font-size: 1.375rem;
+          color: @green;
+        }
+
+        h3 {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: #1a1a1a;
+          margin: 0;
+        }
+      }
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #333;
+    }
+
+    nz-form-item { margin-bottom: 1.125rem; }
+
+    input[nz-input],
+    textarea[nz-input] {
+      border-radius: 0.5rem;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      transition: all 0.25s ease;
+
+      &:focus {
+        border-color: @green;
+        box-shadow: 0 0 0 2px rgba(30, 126, 52, 0.1);
+      }
+
+      &::placeholder { color: #bbb; }
+    }
+
+    nz-input-group {
+      .ant-input-prefix {
+        color: @green;
+        font-size: 0.9375rem;
+        margin-right: 0.5rem;
+      }
+    }
+
+    .terms-item { margin-bottom: 1.5rem; }
+
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+
+      label {
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .terms-text {
+        font-size: 0.875rem;
+        color: #444;
+        line-height: 1.6;
+
+        a {
+          color: @green;
+          font-weight: 600;
+          text-decoration: underline;
+          &:hover { color: @green-deep; }
+        }
+      }
+    }
+
+    // Back + Submit row
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+
+      .back-btn {
+        height: 3rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: 0.625rem;
+        min-width: 6rem;
+        .anticon { margin-right: 0.375rem; }
+      }
+
+      .submit-button {
+        flex: 1;
+        height: 3rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        border-radius: 0.625rem;
+        background: linear-gradient(135deg, @green, @primary);
+        border: none;
+        box-shadow: 0 0.25rem 0.875rem rgba(30, 126, 52, 0.28);
+        transition: all 0.25s ease;
+
+        .anticon { margin-right: 0.5rem; }
+
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, @primary, @green);
+          transform: translateY(-2px);
+          box-shadow: 0 0.375rem 1.25rem rgba(30, 126, 52, 0.38);
+        }
+
+        &:disabled {
+          background: #e9ecef;
+          color: #adb5bd;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  // ─── Benefits Card ─────────────────────────────────────────────
+  .benefits-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.07);
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+
+    .benefits-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.125rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 2px solid #f0f0f0;
+
+      .anticon { font-size: 1.375rem; color: #FFD700; }
+
+      h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+      }
+    }
+
+    .benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6875rem 0;
+        font-size: 0.875rem;
+        color: #444;
+        border-bottom: 1px solid #f5f5f5;
+
+        &:last-child { border-bottom: none; }
+
+        .anticon { color: @green; font-size: 1rem; flex-shrink: 0; }
+      }
+    }
+  }
+
+  // ─── Support Card ──────────────────────────────────────────────
+  .support-card {
+    background: linear-gradient(135deg, @green, @primary);
+    border-radius: 1rem;
+    box-shadow: 0 0.25rem 1rem rgba(30, 126, 52, 0.28);
+    padding: 1.75rem;
+    color: #ffffff;
+
+    .support-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+
+      .anticon { font-size: 1.625rem; color: #ffffff; }
+
+      h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+      }
+    }
+
+    .support-text {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.125rem;
+    }
+
+    .support-button {
+      background: #ffffff;
+      color: @green;
+      border: none;
+      height: 2.625rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+
+      .anticon { margin-right: 0.5rem; }
+
+      &:hover {
+        background: #f0faf4;
+        color: @green;
+        transform: translateY(-1px);
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+      }
+    }
+  }
+
+  // najus-msme.com inside feature text: bold link, kept on one line
+  .feature-list .site-link {
+    font-weight: 700;
+    color: @green-deep;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 126, 52, 0.35);
+    text-underline-offset: 0.1875rem;
+
+    &:hover, &:focus-visible { color: @green; text-decoration-color: currentColor; }
+  }
+
+  .notice {
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    padding: 0.875rem 1.25rem;
+    text-align: center;
+    background: @accent-bg;
+    border: 1px solid @accent-light;
+    border-radius: 0.625rem;
+    color: @ink;
+    strong { display: block; }
+  }
+
+  .form-error { display: block; margin-bottom: 1.25rem; }
+
+  @media (max-width: 992px) {
+    .tier-grid { grid-template-columns: minmax(0, 1fr); }
+    .tier-label:empty { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    padding: 2.5rem 0 4rem;
+    .page-header .page-title { font-size: 2.2rem; }
+    .tier-head, .tier-body, .tier-foot { padding-left: 1.375rem; padding-right: 1.375rem; }
+    .continue-bar {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      padding: 1.125rem;
+      .continue-btn { width: 100%; }
+    }
+    .form-card { padding: 1.5rem 1.125rem; }
+    .selected-plan-indicator { padding: 0.75rem 0.875rem; font-size: 0.875rem; }
+    .form-card .form-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      .back-btn, .submit-button { width: 100%; flex: none; }
+    }
+  }
+}
